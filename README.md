@@ -28,7 +28,7 @@ php artisan dev:login siswa@example.com
 
 ## Mengisi kunci layanan
 
-Semua kunci ada di `.env`. Halaman **Admin > Ringkasan** menunjukkan mana yang belum terisi.
+Semua kunci ada di `.env`. Halaman **Admin > Pengaturan** menunjukkan mana yang belum terisi.
 
 **AksesMaster.** Buat aplikasi di konsol utama, lalu isi:
 
@@ -89,7 +89,7 @@ Seluruh isi proyek ditaruh langsung di `public_html`. `.htaccess` di root meneru
     * * * * * php /home/USER/public_html/artisan schedule:run >/dev/null 2>&1
     ```
 
-Setiap kali `.env` berubah, jalankan `php artisan optimize` lagi. Saat memperbarui aplikasi, jangan menimpa folder `public/uploads`, karena gambar sampul kursus ada di sana.
+Setiap kali `.env` berubah, jalankan `php artisan optimize` lagi. Saat memperbarui aplikasi, jangan menimpa folder `public/uploads`, karena gambar sampul kursus dan foto situs ada di sana.
 
 ## Hal yang perlu diketahui saat mengubah kode
 

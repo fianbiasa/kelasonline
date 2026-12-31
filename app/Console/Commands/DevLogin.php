@@ -21,7 +21,8 @@ class DevLogin extends Command
         }
 
         $user = User::query()->where('email', $this->argument('email'))->firstOrFail();
-        $this->line(URL::temporarySignedRoute('dev.login', now()->addMinutes(5), ['user' => $user->id]));
+        // Ditandatangani tanpa domain, supaya tetap sah saat Herd mengalihkan http ke https.
+        $this->line(url(URL::temporarySignedRoute('dev.login', now()->addMinutes(5), ['user' => $user->id], absolute: false)));
 
         return self::SUCCESS;
     }

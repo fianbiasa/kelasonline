@@ -18,6 +18,15 @@ class LiveSessionStarting extends LmsNotification
             ->action('Buka kelas', route('learn.show', $this->session->course));
     }
 
+    public function toDatabase(User $notifiable): array
+    {
+        return [
+            'title' => "Kelas live pukul {$this->time()}",
+            'body' => $this->session->title,
+            'url' => route('learn.show', $this->session->course, absolute: false),
+        ];
+    }
+
     public function toWasend(User $notifiable): string
     {
         return "Halo {$notifiable->name}, kelas live *{$this->session->title}* dimulai pukul {$this->time()}.\n\n"

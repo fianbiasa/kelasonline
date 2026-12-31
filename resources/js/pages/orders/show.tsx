@@ -126,7 +126,7 @@ function Payment({ order }: Props) {
                 {order.checkout_url && (
                     <a
                         href={order.checkout_url}
-                        className="text-sm font-semibold text-primary underline-offset-4 hover:underline"
+                        className="text-sm font-semibold text-link underline-offset-4 hover:underline"
                     >
                         Bayar dari HP yang sama? Unduh gambar QRIS
                     </a>

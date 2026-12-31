@@ -19,6 +19,15 @@ class SubscriptionEnding extends LmsNotification
             ->action('Perpanjang langganan', route('plans.index'));
     }
 
+    public function toDatabase(User $notifiable): array
+    {
+        return [
+            'title' => 'Langganan hampir habis',
+            'body' => "Berakhir {$this->date()}",
+            'url' => route('plans.index', absolute: false),
+        ];
+    }
+
     public function toWasend(User $notifiable): string
     {
         return "Halo {$notifiable->name}, langgananmu berakhir pada {$this->date()}.\n\nPerpanjang di: ".route('plans.index');

@@ -17,7 +17,13 @@ export default defineConfig({
             fonts: [
                 bunny('Plus Jakarta Sans', {
                     weights: [400, 500, 600, 700, 800],
+                    preload: [{ weight: 500 }, { weight: 700 }],
                 }),
+                bunny('Poppins', {
+                    weights: [400, 500, 600, 700],
+                    preload: [{ weight: 400 }, { weight: 700 }],
+                }),
+                bunny('Caveat', { weights: [700], preload: false }),
             ],
         }),
         inertia(),

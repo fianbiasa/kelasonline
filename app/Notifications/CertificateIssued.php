@@ -18,6 +18,15 @@ class CertificateIssued extends LmsNotification
             ->action('Lihat sertifikat', route('certificates.verify', $this->certificate));
     }
 
+    public function toDatabase(User $notifiable): array
+    {
+        return [
+            'title' => 'Sertifikatmu terbit',
+            'body' => $this->certificate->course_title,
+            'url' => route('certificates.index', absolute: false),
+        ];
+    }
+
     public function toWasend(User $notifiable): string
     {
         return "Selamat {$notifiable->name}, kamu sudah menyelesaikan *{$this->certificate->course_title}*.\n\n"

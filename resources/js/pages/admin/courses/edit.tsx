@@ -1,6 +1,6 @@
 import { Head, Link, router, useForm } from '@inertiajs/react';
 import { ArrowDown, ArrowUp, Pencil, Plus, Trash2 } from 'lucide-react';
-import type { FormEvent } from 'react';
+import type { ChangeEvent, FormEvent } from 'react';
 import { useState } from 'react';
 import { ConfirmButton } from '@/components/confirm-button';
 import { CheckField, Field } from '@/components/field';
@@ -17,6 +17,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { NativeSelect } from '@/components/ui/native-select';
 import { Textarea } from '@/components/ui/textarea';
+import { prepareImage } from '@/lib/image';
 import { lessonTypeLabels, levelLabels } from '@/lib/labels';
 import { destroy, update } from '@/routes/admin/courses';
 import {
@@ -383,6 +384,23 @@ function Details({ course, categories }: Props) {
         });
     };
 
+    const pickThumbnail = async (event: ChangeEvent<HTMLInputElement>) => {
+        const file = event.target.files?.[0];
+        form.clearErrors('thumbnail');
+
+        try {
+            form.setData(
+                'thumbnail',
+                file ? (await prepareImage(file, 1280)).file : null,
+            );
+        } catch {
+            form.setError(
+                'thumbnail',
+                'Gambar ini tidak bisa dibaca. Pakai JPG, PNG, atau WebP.',
+            );
+        }
+    };
+
     return (
         <Panel title="Detail kursus">
             <form onSubmit={submit} className="grid gap-5 p-4">
@@ -528,7 +546,7 @@ function Details({ course, categories }: Props) {
                 <Field
                     id="thumbnail"
                     label="Gambar sampul"
-                    hint="JPG, PNG, atau WebP, maksimal 2 MB, rasio 16:9. Kalau kosong, dibuatkan sampul otomatis."
+                    hint="JPG, PNG, atau WebP, paling pas rasio 16:9. Kalau kosong, dibuatkan sampul otomatis."
                     error={form.errors.thumbnail}
                 >
                     {course.thumbnail && (
@@ -542,12 +560,7 @@ function Details({ course, categories }: Props) {
                         id="thumbnail"
                         type="file"
                         accept="image/jpeg,image/png,image/webp"
-                        onChange={(e) =>
-                            form.setData(
-                                'thumbnail',
-                                e.target.files?.[0] ?? null,
-                            )
-                        }
+                        onChange={(e) => void pickThumbnail(e)}
                     />
                 </Field>
                 <div className="flex justify-between gap-3 border-t pt-4">

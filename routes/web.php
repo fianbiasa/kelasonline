@@ -10,6 +10,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LearnController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PlanController;
 use App\Models\User;
@@ -28,7 +29,8 @@ Route::get('auth/callback', [SsoController::class, 'callback'])->middleware('thr
 Route::post('logout', [SsoController::class, 'logout'])->middleware('auth')->name('logout');
 
 Route::middleware('auth')->group(function () {
-    Route::get('belajar', DashboardController::class)->name('dashboard');
+    Route::get('belajar', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('kursus-saya', [DashboardController::class, 'courses'])->name('enrollments.index');
 
     Route::post('kursus/{course}/daftar', EnrollmentController::class)->name('enrollments.store');
     Route::post('kursus/{course}/beli', [CheckoutController::class, 'course'])->middleware('throttle:10,1')->name('checkout.course');
@@ -46,6 +48,9 @@ Route::middleware('auth')->group(function () {
     Route::get('sertifikat-saya', [CertificateController::class, 'index'])->name('certificates.index');
     Route::get('sertifikat/{certificate}/unduh', [CertificateController::class, 'download'])->name('certificates.download');
     Route::get('akun', AccountController::class)->name('account.show');
+
+    Route::post('notifikasi/dibaca', [NotificationController::class, 'readAll'])->name('notifications.read');
+    Route::post('notifikasi/{notification}', [NotificationController::class, 'open'])->whereUuid('notification')->name('notifications.open');
 });
 
 Route::middleware(['auth', 'can:admin'])->prefix('admin')->name('admin.')->group(function () {
@@ -79,6 +84,11 @@ Route::middleware(['auth', 'can:admin'])->prefix('admin')->name('admin.')->group
 
     Route::get('siswa', [Admin\UserController::class, 'index'])->name('users.index');
     Route::patch('siswa/{user}', [Admin\UserController::class, 'update'])->name('users.update');
+
+    Route::get('pengaturan', [Admin\SettingController::class, 'index'])->name('settings.index');
+    Route::post('pengaturan/foto/{slot}', [Admin\SettingController::class, 'updatePhoto'])->name('settings.photo');
+    Route::delete('pengaturan/foto/{slot}', [Admin\SettingController::class, 'resetPhoto'])->name('settings.photo.reset');
+    Route::put('pengaturan/testimoni', [Admin\SettingController::class, 'updateTestimonials'])->name('settings.testimonials');
 });
 
 // Masuk tanpa SSO, hanya di komputer pengembang: `php artisan dev:login email`.
@@ -87,5 +97,5 @@ if (app()->isLocal()) {
         Auth::login($user);
 
         return redirect()->route('dashboard');
-    })->middleware('signed')->name('dev.login');
+    })->middleware('signed:relative')->name('dev.login');
 }

@@ -48,3 +48,39 @@ export type Paginated<T> = {
     prev_page_url: string | null;
     next_page_url: string | null;
 };
+
+export type NotificationItem = {
+    id: string;
+    title: string;
+    body: string;
+    read: boolean;
+    created_at: string;
+};
+
+export type EnrolledCourse = CourseCardData & {
+    done_count: number;
+    completed: boolean;
+    locked: boolean;
+};
+
+/** Foto situs dari Admin > Pengaturan. */
+export type SitePhoto = {
+    url: string;
+    transparent: boolean;
+    custom: boolean;
+};
+
+export type ScheduleItem = LiveSession & { course: string; url: string };
+
+export type Reminder = {
+    type: 'live' | 'payment' | 'subscription' | 'course' | 'settings';
+    title: string;
+    body: string;
+    url: string;
+};
+
+export type Testimonial = {
+    name: string;
+    role: string | null;
+    quote: string;
+};

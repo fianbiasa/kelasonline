@@ -20,6 +20,15 @@ class PaymentReceived extends LmsNotification
             ->action('Mulai belajar', route('dashboard'));
     }
 
+    public function toDatabase(User $notifiable): array
+    {
+        return [
+            'title' => 'Pembayaran diterima',
+            'body' => "{$this->order->item_name}, {$this->amount()}",
+            'url' => route('orders.show', $this->order, absolute: false),
+        ];
+    }
+
     public function toWasend(User $notifiable): string
     {
         return "Halo {$notifiable->name}, pembayaran {$this->amount()} untuk *{$this->order->item_name}* sudah kami terima.\n\n"

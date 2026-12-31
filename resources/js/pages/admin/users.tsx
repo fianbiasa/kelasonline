@@ -68,7 +68,7 @@ export default function AdminUsers({
                                         {user.name}
                                     </span>
                                     {user.is_admin && (
-                                        <span className="ml-2 text-sm font-semibold text-primary">
+                                        <span className="ml-2 text-sm font-semibold text-link">
                                             Admin
                                         </span>
                                     )}

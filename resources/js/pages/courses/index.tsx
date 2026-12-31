@@ -2,7 +2,8 @@ import { Head, router } from '@inertiajs/react';
 import { Search } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { CourseGrid } from '@/components/course-card';
-import { EmptyState, Page, Pagination } from '@/components/page';
+import { EmptyState, Pagination } from '@/components/page';
+import { PublicBand } from '@/components/public';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { NativeSelect } from '@/components/ui/native-select';
@@ -35,8 +36,11 @@ export default function CoursesIndex({ courses, filters, categories }: Props) {
     return (
         <>
             <Head title="Kursus" />
-            <Page title="Kursus" className="py-10">
-                <div className="flex flex-wrap gap-3">
+            <PublicBand
+                title="Mau belajar apa?"
+                description="Pilih topiknya, lihat isinya, lalu mulai dari materi pertama."
+            >
+                <div className="mt-7 flex max-w-4xl flex-wrap gap-3 [&_input,&_select]:h-11 [&_input,&_select]:rounded-full [&_input,&_select]:bg-card [&_input,&_select]:px-5">
                     <form
                         onSubmit={search}
                         role="search"
@@ -49,7 +53,12 @@ export default function CoursesIndex({ courses, filters, categories }: Props) {
                             placeholder="Cari judul atau topik"
                             aria-label="Cari kursus"
                         />
-                        <Button type="submit" size="icon" aria-label="Cari">
+                        <Button
+                            type="submit"
+                            size="icon"
+                            className="size-11 shrink-0"
+                            aria-label="Cari"
+                        >
                             <Search />
                         </Button>
                     </form>
@@ -80,6 +89,8 @@ export default function CoursesIndex({ courses, filters, categories }: Props) {
                         ))}
                     </NativeSelect>
                 </div>
+            </PublicBand>
+            <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-12">
                 {courses.data.length > 0 ? (
                     <CourseGrid courses={courses.data} />
                 ) : (
@@ -99,7 +110,7 @@ export default function CoursesIndex({ courses, filters, categories }: Props) {
                     </EmptyState>
                 )}
                 <Pagination page={courses} />
-            </Page>
+            </div>
         </>
     );
 }

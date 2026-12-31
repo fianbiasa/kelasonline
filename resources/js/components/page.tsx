@@ -21,7 +21,7 @@ export function Page({
     return (
         <div
             className={cn(
-                'mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 md:p-6',
+                'mx-auto flex w-full max-w-7xl flex-col gap-6 p-4 md:p-6',
                 className,
             )}
         >
@@ -57,7 +57,12 @@ export function Panel({
     className?: string;
 }) {
     return (
-        <section className={cn('rounded-lg border bg-card', className)}>
+        <section
+            className={cn(
+                'overflow-hidden rounded-xl border bg-card',
+                className,
+            )}
+        >
             {title && (
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-3">
                     <h2 className="font-semibold">{title}</h2>
@@ -79,7 +84,7 @@ export function EmptyState({
     action?: ReactNode;
 }) {
     return (
-        <div className="flex flex-col items-start gap-3 rounded-lg border border-dashed p-6">
+        <div className="flex flex-col items-start gap-3 rounded-xl border border-dashed bg-card p-6">
             <div>
                 <p className="font-semibold">{title}</p>
                 {children && (

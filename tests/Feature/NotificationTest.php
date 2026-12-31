@@ -35,6 +35,8 @@ class NotificationTest extends TestCase
         Http::assertSent(fn (Request $request) => $request->url() === 'https://wasend.web.id/api/v1/sessions/kelas/send/text'
             && $request->hasHeader('X-API-Key', 'ws_tes') && $request['to'] === '6281234567890' && str_contains($request['text'], 'Tanya jawab'));
 
+        $this->assertSame('Tanya jawab', $unverified->notifications()->sole()->data['body']);
+
         $messages = Mail::getSymfonyTransport()->messages();
         $this->assertCount(2, $messages);
         $this->assertSame('transactional', $messages[0]->getOriginalMessage()->getHeaders()->get('X-Kirim-Type')->getBodyAsString());

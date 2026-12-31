@@ -5,18 +5,18 @@
     <title>Sertifikat {{ $certificate->code }}</title>
     <style>
         @page { margin: 0; }
-        body { margin: 0; font-family: Helvetica, sans-serif; color: #16224a; }
-        .band { position: absolute; top: 0; left: 0; width: 14mm; height: 210mm; background: #1f3a93; }
-        .accent { position: absolute; top: 0; left: 14mm; width: 2.5mm; height: 210mm; background: #d7263d; }
+        body { margin: 0; font-family: Helvetica, sans-serif; color: #14213d; }
+        .band { position: absolute; top: 0; left: 0; width: 14mm; height: 210mm; background: #14213d; }
+        .accent { position: absolute; top: 0; left: 14mm; width: 3.5mm; height: 210mm; background: #fbc21d; }
         .content { position: absolute; top: 24mm; left: 36mm; width: 236mm; }
         .brand { font-size: 17pt; font-weight: bold; }
-        .kind { margin-top: 24mm; font-size: 13pt; color: #51608a; }
+        .kind { margin-top: 24mm; font-size: 13pt; color: #566079; }
         .name { margin-top: 3mm; font-size: 42pt; font-weight: bold; line-height: 1.1; }
-        .text { margin-top: 11mm; font-size: 13pt; color: #51608a; }
+        .text { margin-top: 11mm; font-size: 13pt; color: #566079; }
         .course { margin-top: 2mm; font-size: 24pt; font-weight: bold; line-height: 1.2; }
         .footer { position: absolute; top: 160mm; left: 36mm; width: 236mm; }
-        .footer td { vertical-align: bottom; font-size: 10pt; color: #51608a; }
-        .footer strong { display: block; margin-top: 1mm; font-size: 12pt; color: #16224a; }
+        .footer td { vertical-align: bottom; font-size: 10pt; color: #566079; }
+        .footer strong { display: block; margin-top: 1mm; font-size: 12pt; color: #14213d; }
         .qr { width: 27mm; height: 27mm; }
     </style>
 </head>

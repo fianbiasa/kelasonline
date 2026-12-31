@@ -1,58 +1,46 @@
 import { usePage } from '@inertiajs/react';
-import { ChevronsUpDown } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import {
-    SidebarMenu,
-    SidebarMenuButton,
-    SidebarMenuItem,
-    useSidebar,
-} from '@/components/ui/sidebar';
-import { UserInfo } from '@/components/user-info';
 import { UserMenuContent } from '@/components/user-menu-content';
-import { useIsMobile } from '@/hooks/use-mobile';
+import { useInitials } from '@/hooks/use-initials';
 
 export function NavUser() {
-    const { auth } = usePage().props;
-    const { state } = useSidebar();
-    const isMobile = useIsMobile();
+    const { user } = usePage().props.auth;
+    const initials = useInitials();
 
-    if (!auth.user) {
+    if (!user) {
         return null;
     }
 
     return (
-        <SidebarMenu>
-            <SidebarMenuItem>
-                <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                        <SidebarMenuButton
-                            size="lg"
-                            className="group text-sidebar-accent-foreground data-[state=open]:bg-sidebar-accent"
-                            data-test="sidebar-menu-button"
-                        >
-                            <UserInfo user={auth.user} />
-                            <ChevronsUpDown className="ml-auto size-4" />
-                        </SidebarMenuButton>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent
-                        className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
-                        align="end"
-                        side={
-                            isMobile
-                                ? 'bottom'
-                                : state === 'collapsed'
-                                  ? 'left'
-                                  : 'bottom'
-                        }
-                    >
-                        <UserMenuContent user={auth.user} />
-                    </DropdownMenuContent>
-                </DropdownMenu>
-            </SidebarMenuItem>
-        </SidebarMenu>
+        <DropdownMenu>
+            <DropdownMenuTrigger
+                aria-label={`Menu akun ${user.name}`}
+                className="flex items-center gap-3 rounded-lg p-1 text-left text-sm outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 md:pr-2"
+                data-test="user-menu-button"
+            >
+                <Avatar className="size-9">
+                    <AvatarImage src={user.avatar ?? undefined} alt="" />
+                    <AvatarFallback className="bg-secondary font-semibold text-secondary-foreground">
+                        {initials(user.name)}
+                    </AvatarFallback>
+                </Avatar>
+                <span className="hidden max-w-40 leading-tight md:grid">
+                    <span className="truncate font-semibold">{user.name}</span>
+                    <span className="text-xs text-muted-foreground">
+                        {user.is_admin ? 'Admin' : 'Siswa'}
+                    </span>
+                </span>
+                <ChevronDown className="hidden size-4 text-muted-foreground md:block" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="min-w-60" align="end">
+                <UserMenuContent user={user} />
+            </DropdownMenuContent>
+        </DropdownMenu>
     );
 }

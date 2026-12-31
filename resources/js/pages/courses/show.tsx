@@ -2,6 +2,7 @@ import { Head, Link, router } from '@inertiajs/react';
 import { CircleHelp, FileText, Play } from 'lucide-react';
 import { useState } from 'react';
 import { CourseCover } from '@/components/course-cover';
+import { PublicBand } from '@/components/public';
 import { Button } from '@/components/ui/button';
 import {
     Dialog,
@@ -60,35 +61,39 @@ export default function CourseShow({ course, action, preview }: Props) {
             <Head title={course.title}>
                 <meta name="description" content={course.summary ?? ''} />
             </Head>
-            <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-10 lg:grid-cols-[minmax(0,1fr)_21rem]">
-                <div className="min-w-0">
-                    {course.is_draft && (
-                        <p className="mb-4 rounded-md bg-secondary px-3 py-2 text-sm">
-                            Kursus ini masih draf. Hanya admin yang bisa
-                            melihatnya.
-                        </p>
-                    )}
-                    <h1 className="text-3xl leading-tight font-extrabold tracking-tight text-balance md:text-4xl">
-                        {course.title}
-                    </h1>
-                    <p className="mt-3 max-w-[60ch] text-lg text-muted-foreground">
-                        {course.summary}
+            <PublicBand
+                title={course.title}
+                description={
+                    <>
+                        <p>{course.summary}</p>
+                        {course.instructor_name && (
+                            <p className="mt-3 text-base text-foreground">
+                                Pengajar:{' '}
+                                <strong className="font-semibold">
+                                    {course.instructor_name}
+                                </strong>
+                            </p>
+                        )}
+                    </>
+                }
+            >
+                {course.is_draft && (
+                    <p className="mt-6 inline-block rounded-full bg-secondary px-5 py-2.5 text-sm font-medium">
+                        Kursus ini masih draf. Hanya admin yang bisa melihatnya.
                     </p>
-                    {course.instructor_name && (
-                        <p className="mt-3 text-sm">
-                            Pengajar: <strong>{course.instructor_name}</strong>
-                        </p>
-                    )}
-
+                )}
+            </PublicBand>
+            <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-10 lg:grid-cols-[minmax(0,1fr)_21rem]">
+                <div className="min-w-0">
                     <div
-                        className="materi mt-10"
+                        className="materi"
                         dangerouslySetInnerHTML={{
                             __html: course.description_html,
                         }}
                     />
 
                     <h2 className="mt-12 mb-4 text-xl font-bold">Isi kursus</h2>
-                    <div className="overflow-hidden rounded-lg border bg-card">
+                    <div className="overflow-hidden rounded-2xl border bg-card">
                         {course.sections.map((section) => (
                             <section key={section.id}>
                                 <h3 className="border-b bg-secondary/60 px-4 py-2.5 text-sm font-semibold">
@@ -126,7 +131,7 @@ export default function CourseShow({ course, action, preview }: Props) {
                                                             },
                                                         )}
                                                         preserveScroll
-                                                        className="font-semibold text-primary underline-offset-4 hover:underline"
+                                                        className="font-semibold text-link underline-offset-4 hover:underline"
                                                     >
                                                         Coba gratis
                                                     </Link>
@@ -156,7 +161,7 @@ export default function CourseShow({ course, action, preview }: Props) {
                                 {course.live_sessions.map((session) => (
                                     <li
                                         key={session.id}
-                                        className="rounded-lg border bg-card p-4"
+                                        className="rounded-2xl border bg-card p-4"
                                     >
                                         <p className="font-semibold">
                                             {session.title}
@@ -172,10 +177,10 @@ export default function CourseShow({ course, action, preview }: Props) {
                 </div>
 
                 <aside className="order-first lg:order-none">
-                    <div className="overflow-hidden rounded-lg border bg-card lg:sticky lg:top-6">
+                    <div className="overflow-hidden rounded-3xl border bg-card shadow-xl shadow-[#14213d]/5 lg:sticky lg:top-24">
                         <CourseCover course={course} />
                         <div className="grid gap-4 p-5">
-                            <p className="text-3xl font-extrabold tabular-nums">
+                            <p className="text-3xl font-bold tracking-tight">
                                 {price(course.price)}
                             </p>
                             <MainAction course={course} action={action} />
@@ -200,7 +205,7 @@ export default function CourseShow({ course, action, preview }: Props) {
 
             <Dialog open={preview !== null} onOpenChange={closePreview}>
                 <DialogContent
-                    className="max-h-[90svh] overflow-y-auto sm:max-w-3xl"
+                    className="publik max-h-[90svh] overflow-y-auto sm:max-w-3xl"
                     aria-describedby={undefined}
                 >
                     <DialogHeader>

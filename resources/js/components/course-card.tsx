@@ -7,9 +7,9 @@ import type { CourseCardData } from '@/types';
 
 export function CourseCard({ course }: { course: CourseCardData }) {
     return (
-        <article className="group relative flex flex-col overflow-hidden rounded-lg border bg-card transition-colors focus-within:ring-2 focus-within:ring-ring hover:border-primary/50">
+        <article className="group relative flex flex-col overflow-hidden rounded-2xl border bg-card transition focus-within:ring-2 focus-within:ring-ring hover:-translate-y-0.5 hover:border-primary hover:shadow-lg hover:shadow-foreground/5 motion-reduce:transform-none">
             <CourseCover course={course} />
-            <div className="flex flex-1 flex-col gap-2 p-4">
+            <div className="flex flex-1 flex-col gap-2 p-5">
                 <h3 className="leading-snug font-bold text-balance">
                     <Link
                         href={show(course.slug)}

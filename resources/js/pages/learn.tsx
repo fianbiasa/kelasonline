@@ -347,14 +347,14 @@ function Outline({
                                         href={session.meeting_url}
                                         target="_blank"
                                         rel="noreferrer"
-                                        className="mt-1.5 inline-block font-semibold text-primary underline-offset-4 hover:underline"
+                                        className="mt-1.5 inline-block font-semibold text-link underline-offset-4 hover:underline"
                                     >
                                         Masuk ke kelas
                                     </a>
                                 )}
                                 {session.recording_url && (
                                     <Dialog>
-                                        <DialogTrigger className="mt-1.5 block font-semibold text-primary underline-offset-4 hover:underline">
+                                        <DialogTrigger className="mt-1.5 block font-semibold text-link underline-offset-4 hover:underline">
                                             Tonton rekaman
                                         </DialogTrigger>
                                         <DialogContent

@@ -1,6 +1,6 @@
 import type { SVGAttributes } from 'react';
 
-/** Buku tulis: sampul biru, punggung merah, label putih bergaris. */
+/** Topi toga: papan dan jumbai kuning, bagian kepala mengikuti warna teks. */
 export default function AppLogoIcon(props: SVGAttributes<SVGElement>) {
     return (
         <svg
@@ -9,18 +9,18 @@ export default function AppLogoIcon(props: SVGAttributes<SVGElement>) {
             aria-hidden="true"
             {...props}
         >
-            <rect x="4" y="2" width="24" height="28" rx="3" fill="#1f3a93" />
             <path
-                d="M7 2h2.5v28H7a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Z"
-                fill="#d7263d"
+                d="M8 15v6.2c0 1.9 3.6 3.8 8 3.8s8-1.9 8-3.8V15l-8 3.7z"
+                fill="currentColor"
             />
-            <rect x="13" y="8" width="11.5" height="9" rx="1" fill="#fff" />
+            <path d="M16 5 2.5 11.3 16 17.6l13.5-6.3z" fill="#fbc21d" />
             <path
-                d="M15 11h7.5M15 14h5"
-                stroke="#1f3a93"
-                strokeWidth="1.4"
+                d="M27.2 12.4v7.2"
+                stroke="#fbc21d"
+                strokeWidth="1.7"
                 strokeLinecap="round"
             />
+            <circle cx="27.2" cy="21.2" r="1.9" fill="#fbc21d" />
         </svg>
     );
 }

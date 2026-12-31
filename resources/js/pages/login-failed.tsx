@@ -7,7 +7,7 @@ export default function LoginFailed({ message }: { message: string }) {
         <>
             <Head title="Belum bisa masuk" />
             <div className="mx-auto w-full max-w-xl px-4 py-20">
-                <h1 className="text-2xl font-bold tracking-tight">
+                <h1 className="text-3xl font-bold tracking-tight">
                     Belum bisa masuk
                 </h1>
                 <p className="mt-2 text-muted-foreground">{message}</p>

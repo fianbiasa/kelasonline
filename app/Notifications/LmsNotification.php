@@ -14,7 +14,7 @@ use Illuminate\Queue\Middleware\RateLimited;
 use Symfony\Component\Mime\Email;
 
 /**
- * Dikirim lewat email, dan juga WhatsApp kalau nomornya terverifikasi.
+ * Masuk ke lonceng di dashboard dan email, juga WhatsApp kalau nomornya terverifikasi.
  */
 abstract class LmsNotification extends Notification implements ShouldQueue
 {
@@ -24,12 +24,19 @@ abstract class LmsNotification extends Notification implements ShouldQueue
 
     abstract public function toWasend(User $notifiable): string;
 
+    /**
+     * Isi lonceng. Alamatnya relatif supaya tetap benar kalau domainnya berubah.
+     *
+     * @return array{title: string, body: string, url: string}
+     */
+    abstract public function toDatabase(User $notifiable): array;
+
     /** @return list<string> */
     public function via(User $notifiable): array
     {
         return $notifiable->routeNotificationForWasend() && app(Wasend::class)->isConfigured()
-            ? ['mail', WasendChannel::class]
-            : ['mail'];
+            ? ['database', 'mail', WasendChannel::class]
+            : ['database', 'mail'];
     }
 
     /** @return list<object> */
