@@ -94,7 +94,7 @@ class SsoLoginTest extends TestCase
         $user = User::factory()->create(['sso_sub' => self::PROFILE['sub'], 'email' => 'lama@example.com']);
         $this->fakeSso(self::PROFILE);
 
-        $this->withSession(['state' => 'abc'])->get('/auth/callback?code=kode&state=abc');
+        $this->withSession(['state' => 'abc'])->get('/auth/callback?code=kode&state=abc')->assertRedirect('/belajar');
 
         $this->assertAuthenticatedAs($user);
         $this->assertSame('budi@example.com', $user->refresh()->email);
@@ -105,7 +105,7 @@ class SsoLoginTest extends TestCase
         $victim = User::factory()->create(['sso_sub' => 'orang-lain', 'email' => 'budi@example.com']);
         $this->fakeSso(self::PROFILE);
 
-        $this->withSession(['state' => 'abc'])->get('/auth/callback?code=kode&state=abc');
+        $this->withSession(['state' => 'abc'])->get('/auth/callback?code=kode&state=abc')->assertRedirect('/belajar');
 
         $this->assertAuthenticated();
         $this->assertFalse($victim->is(auth()->user()));
@@ -117,7 +117,7 @@ class SsoLoginTest extends TestCase
         config(['lms.admin_emails' => ['budi@example.com']]);
         $this->fakeSso(self::PROFILE);
 
-        $this->withSession(['state' => 'abc'])->get('/auth/callback?code=kode&state=abc');
+        $this->withSession(['state' => 'abc'])->get('/auth/callback?code=kode&state=abc')->assertRedirect('/belajar');
 
         $this->assertTrue(User::query()->sole()->is_admin);
     }

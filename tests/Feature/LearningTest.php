@@ -14,6 +14,7 @@ use App\Models\User;
 use App\Notifications\CertificateIssued;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
+use Inertia\Testing\AssertableInertia;
 use Tests\TestCase;
 
 class LearningTest extends TestCase
@@ -68,6 +69,16 @@ class LearningTest extends TestCase
         $this->post("/kursus/{$course->slug}/daftar")->assertRedirect("/kursus/{$course->slug}");
         $this->post("/belajar/{$course->slug}/{$lesson->id}/selesai")->assertForbidden();
         $this->assertDatabaseEmpty('enrollments');
+    }
+
+    public function test_course_resumes_at_a_quiz_without_naming_the_lesson(): void
+    {
+        [$course, $text] = $this->courseWithQuiz();
+        $course->enrollments()->create(['user_id' => $this->user->id, 'source' => EnrollmentSource::Free]);
+        $this->user->completions()->create(['lesson_id' => $text->id]);
+
+        $this->actingAs($this->user)->get("/belajar/{$course->slug}")->assertOk()
+            ->assertInertia(fn (AssertableInertia $page) => $page->where('lesson.title', 'Kuis')->has('lesson.quiz.questions', 2));
     }
 
     public function test_lessons_of_another_course_are_not_reachable(): void

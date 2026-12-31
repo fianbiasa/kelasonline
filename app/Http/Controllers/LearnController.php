@@ -126,6 +126,7 @@ class LearnController extends Controller
     {
         $attempts = $lesson->attempts()->where('user_id', $user->id)->latest('id')->get();
         $attempt = $attempts->first(fn (QuizAttempt $item): bool => $item->passed) ?? $attempts->first();
+        $lesson->loadMissing('questions');
 
         return [
             'passing_score' => $lesson->passing_score,

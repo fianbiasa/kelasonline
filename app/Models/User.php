@@ -23,6 +23,14 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    /**
+     * Masuk hanya lewat AksesMaster, jadi tidak ada kolom password. Laravel tetap menanyakannya saat login.
+     */
+    public function getAuthPassword(): string
+    {
+        return '';
+    }
+
     /** @return HasMany<Enrollment, $this> */
     public function enrollments(): HasMany
     {
