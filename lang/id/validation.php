@@ -1,0 +1,57 @@
+<?php
+
+return [
+
+    'alpha_dash' => ':Attribute hanya boleh berisi huruf, angka, tanda hubung, dan garis bawah.',
+    'array' => ':Attribute tidak valid.',
+    'boolean' => ':Attribute tidak valid.',
+    'date' => ':Attribute harus berupa tanggal yang valid.',
+    'enum' => ':Attribute yang dipilih tidak valid.',
+    'exists' => ':Attribute yang dipilih tidak valid.',
+    'image' => ':Attribute harus berupa gambar.',
+    'in' => ':Attribute yang dipilih tidak valid.',
+    'integer' => ':Attribute harus berupa angka bulat.',
+    'lowercase' => ':Attribute harus huruf kecil semua.',
+    'max' => [
+        'array' => ':Attribute maksimal :max item.',
+        'file' => ':Attribute maksimal :max KB.',
+        'numeric' => ':Attribute maksimal :max.',
+        'string' => ':Attribute maksimal :max karakter.',
+    ],
+    'mimes' => ':Attribute harus berformat :values.',
+    'min' => [
+        'array' => ':Attribute minimal :min item.',
+        'file' => ':Attribute minimal :min KB.',
+        'numeric' => ':Attribute minimal :min.',
+        'string' => ':Attribute minimal :min karakter.',
+    ],
+    'required' => ':Attribute wajib diisi.',
+    'string' => ':Attribute harus berupa teks.',
+    'unique' => ':Attribute sudah dipakai.',
+    'uploaded' => ':Attribute gagal diunggah.',
+    'url' => ':Attribute harus berupa link https yang valid.',
+
+    'attributes' => [
+        'answers' => 'jawaban',
+        'bunny_video_id' => 'video',
+        'category_id' => 'kategori',
+        'content' => 'isi materi',
+        'description' => 'deskripsi',
+        'duration_minutes' => 'durasi',
+        'duration_months' => 'masa aktif',
+        'instructor_name' => 'nama pengajar',
+        'meeting_url' => 'link pertemuan',
+        'name' => 'nama',
+        'passing_score' => 'nilai lulus',
+        'price' => 'harga',
+        'questions.*.options.*' => 'pilihan jawaban',
+        'questions.*.question' => 'pertanyaan',
+        'slug' => 'alamat',
+        'starts_at' => 'waktu mulai',
+        'summary' => 'ringkasan',
+        'thumbnail' => 'gambar sampul',
+        'title' => 'judul',
+        'type' => 'jenis',
+    ],
+
+];

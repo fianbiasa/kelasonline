@@ -1,0 +1,21 @@
+# Menjalankan aplikasi langsung dari public_html, tanpa mengarahkan vhost ke /public.
+#
+# Semua permintaan diteruskan ke folder public/. Karena tidak ada pengecualian
+# untuk file di root, .env, vendor/, storage/, dan kode sumber tidak pernah
+# bisa dibuka dari browser.
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Verifikasi SSL otomatis (AutoSSL / Let's Encrypt) menulis file di sini.
+    RewriteRule ^\.well-known/(acme-challenge|pki-validation)/ - [L]
+
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Tanpa mod_rewrite, lebih baik situs mati daripada .env terbuka.
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>

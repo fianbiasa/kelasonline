@@ -1,0 +1,11 @@
+{
+    "All rights reserved.": "Hak cipta dilindungi.",
+    "Forbidden": "Kamu tidak punya akses ke halaman ini",
+    "If you're having trouble clicking the \":actionText\" button, copy and paste the URL below\ninto your web browser:": "Kalau tombol \":actionText\" tidak bisa diklik, salin alamat ini ke browser:",
+    "Not Found": "Halaman tidak ditemukan",
+    "Page Expired": "Halaman kedaluwarsa, muat ulang lalu coba lagi",
+    "Server Error": "Terjadi gangguan di server",
+    "Service Unavailable": "Situs sedang dalam perbaikan",
+    "Too Many Requests": "Terlalu banyak permintaan, coba lagi sebentar lagi",
+    "Unauthorized": "Kamu perlu masuk dulu"
+}
