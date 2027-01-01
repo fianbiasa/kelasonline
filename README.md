@@ -35,7 +35,7 @@ Semua kunci ada di `.env`. Halaman **Admin > Pengaturan** menunjukkan mana yang 
 | Di AksesMaster  | Nilai                                                                                                   |
 | --------------- | ------------------------------------------------------------------------------------------------------- |
 | Alamat aplikasi | `https://domainmu.com`                                                                                  |
-| Redirect URI    | `https://domainmu.com/auth/callback` (tambahkan `http://kelasonline.test/auth/callback` untuk lokal)    |
+| Redirect URI    | `https://domainmu.com/auth/callback` (untuk lokal, tambahkan `APP_URL`-mu + `/auth/callback`)           |
 | Webhook         | `https://domainmu.com/webhook/aksesmaster`, minimal event `user.logout`, `user.updated`, `user.deleted` |
 
 Salin Client ID, client secret, API key, dan secret webhook ke `AKSESMASTER_*`. Client secret dan API key hanya ditampilkan sekali.

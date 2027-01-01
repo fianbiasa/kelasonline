@@ -52,12 +52,15 @@ class MultiQris
     }
 
     /**
-     * MultiQRIS hanya mau mengirim webhook ke alamat https publik. Di lokal,
-     * status pembayaran dicek lewat polling.
+     * MultiQRIS menolak alamat webhook yang bukan https publik, termasuk situs lokal
+     * Herd di https://*.test. Di sana status pembayaran dicek lewat polling.
      */
     public function canReceiveWebhooks(): bool
     {
-        return Str::startsWith((string) config('app.url'), 'https://');
+        $url = (string) config('app.url');
+
+        return Str::startsWith($url, 'https://')
+            && ! Str::endsWith((string) parse_url($url, PHP_URL_HOST), ['.test', '.localhost', 'localhost', '.local']);
     }
 
     private function request(): PendingRequest

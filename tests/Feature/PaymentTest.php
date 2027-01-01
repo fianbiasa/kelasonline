@@ -89,6 +89,15 @@ class PaymentTest extends TestCase
             && ! isset($request['callback_url']));
     }
 
+    public function test_local_https_address_is_not_sent_as_a_webhook(): void
+    {
+        config(['app.url' => 'https://kelasonline.test']);
+
+        $this->order(User::factory()->create(), Course::factory()->create());
+
+        Http::assertSent(fn (Request $request) => ! isset($request['callback_url']));
+    }
+
     public function test_https_sites_receive_webhooks(): void
     {
         config(['app.url' => 'https://kelasonline.id']);
