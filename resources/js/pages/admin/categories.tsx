@@ -70,7 +70,7 @@ function CategoryRow({ category }: { category: Category }) {
 
     const submit = (event: FormEvent) => {
         event.preventDefault();
-        form.put(update(category.id).url, { preserveScroll: true });
+        form.post(update(category.id).url, { preserveScroll: true });
     };
 
     return (

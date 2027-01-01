@@ -88,7 +88,7 @@ export default function AdminUsers({
                                         variant="outline"
                                         size="sm"
                                         onClick={() =>
-                                            router.patch(
+                                            router.post(
                                                 update(user.id).url,
                                                 { is_admin: !user.is_admin },
                                                 { preserveScroll: true },

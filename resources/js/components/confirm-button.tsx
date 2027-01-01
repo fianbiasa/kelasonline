@@ -18,7 +18,7 @@ type Props = {
     description: string;
     confirmLabel: string;
     destructive?: boolean;
-    request: { url: string; method: 'post' | 'delete' };
+    request: { url: string; method: 'post' };
 };
 
 export function ConfirmButton({
@@ -33,15 +33,18 @@ export function ConfirmButton({
     const [busy, setBusy] = useState(false);
 
     const confirm = () => {
-        router.visit(request.url, {
-            method: request.method,
-            preserveScroll: true,
-            onStart: () => setBusy(true),
-            onFinish: () => {
-                setBusy(false);
-                setOpen(false);
+        router.post(
+            request.url,
+            {},
+            {
+                preserveScroll: true,
+                onStart: () => setBusy(true),
+                onFinish: () => {
+                    setBusy(false);
+                    setOpen(false);
+                },
             },
-        });
+        );
     };
 
     return (

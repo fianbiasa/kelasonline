@@ -43,7 +43,7 @@ class SettingTest extends TestCase
         Storage::disk('public')->assertMissing($first);
         $this->assertCount(1, Storage::disk('public')->files('situs'));
 
-        $this->delete('/admin/pengaturan/foto/hero')->assertRedirect();
+        $this->post('/admin/pengaturan/foto/hero/hapus')->assertRedirect();
         $this->assertSame([], Storage::disk('public')->files('situs'));
         $this->assertSame('/images/hero.webp', app(SiteContent::class)->photo(PhotoSlot::Hero)['url']);
     }
@@ -65,8 +65,8 @@ class SettingTest extends TestCase
         $this->get('/')->assertInertia(fn (AssertableInertia $page) => $page->where('testimonials', []));
 
         $this->actingAs(User::factory()->admin()->create());
-        $this->put('/admin/pengaturan/testimoni', ['testimonials' => [['name' => 'Sari', 'role' => null, 'quote' => '']]])->assertSessionHasErrors('testimonials.0.quote');
-        $this->put('/admin/pengaturan/testimoni', ['testimonials' => [['name' => 'Sari', 'role' => 'Siswa', 'quote' => 'Jelas sekali.']]])->assertSessionHasNoErrors();
+        $this->post('/admin/pengaturan/testimoni', ['testimonials' => [['name' => 'Sari', 'role' => null, 'quote' => '']]])->assertSessionHasErrors('testimonials.0.quote');
+        $this->post('/admin/pengaturan/testimoni', ['testimonials' => [['name' => 'Sari', 'role' => 'Siswa', 'quote' => 'Jelas sekali.']]])->assertSessionHasNoErrors();
 
         $this->get('/')->assertInertia(fn (AssertableInertia $page) => $page->has('testimonials', 1)->where('testimonials.0.name', 'Sari'));
     }

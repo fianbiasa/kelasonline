@@ -53,42 +53,51 @@ Route::middleware('auth')->group(function () {
     Route::post('notifikasi/{notification}', [NotificationController::class, 'open'])->whereUuid('notification')->name('notifications.open');
 });
 
+// Simpan, pindah, dan hapus sengaja memakai POST. Firewall di banyak hosting menolak PUT,
+// PATCH, DELETE, dan isian _method dengan 403 sebelum permintaannya sampai ke aplikasi.
 Route::middleware(['auth', 'can:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', Admin\DashboardController::class)->name('dashboard');
 
     Route::resource('kursus', Admin\CourseController::class)->parameters(['kursus' => 'course'])
-        ->names('courses')->only(['index', 'store', 'edit', 'update', 'destroy']);
+        ->names('courses')->only(['index', 'store', 'edit']);
+    Route::post('kursus/{course}', [Admin\CourseController::class, 'update'])->name('courses.update');
+    Route::post('kursus/{course}/hapus', [Admin\CourseController::class, 'destroy'])->name('courses.destroy');
 
     Route::post('kursus/{course}/bab', [Admin\SectionController::class, 'store'])->name('sections.store');
-    Route::patch('bab/{section}', [Admin\SectionController::class, 'update'])->name('sections.update');
-    Route::patch('bab/{section}/pindah', [Admin\SectionController::class, 'move'])->name('sections.move');
-    Route::delete('bab/{section}', [Admin\SectionController::class, 'destroy'])->name('sections.destroy');
+    Route::post('bab/{section}', [Admin\SectionController::class, 'update'])->name('sections.update');
+    Route::post('bab/{section}/pindah', [Admin\SectionController::class, 'move'])->name('sections.move');
+    Route::post('bab/{section}/hapus', [Admin\SectionController::class, 'destroy'])->name('sections.destroy');
 
     Route::post('bab/{section}/materi', [Admin\LessonController::class, 'store'])->name('lessons.store');
     Route::get('materi/{lesson}', [Admin\LessonController::class, 'edit'])->name('lessons.edit');
-    Route::put('materi/{lesson}', [Admin\LessonController::class, 'update'])->name('lessons.update');
-    Route::patch('materi/{lesson}/pindah', [Admin\LessonController::class, 'move'])->name('lessons.move');
-    Route::delete('materi/{lesson}', [Admin\LessonController::class, 'destroy'])->name('lessons.destroy');
+    Route::post('materi/{lesson}', [Admin\LessonController::class, 'update'])->name('lessons.update');
+    Route::post('materi/{lesson}/pindah', [Admin\LessonController::class, 'move'])->name('lessons.move');
+    Route::post('materi/{lesson}/hapus', [Admin\LessonController::class, 'destroy'])->name('lessons.destroy');
 
     Route::post('kursus/{course}/live', [Admin\LiveSessionController::class, 'store'])->name('live.store');
-    Route::put('live/{liveSession}', [Admin\LiveSessionController::class, 'update'])->name('live.update');
-    Route::delete('live/{liveSession}', [Admin\LiveSessionController::class, 'destroy'])->name('live.destroy');
+    Route::post('live/{liveSession}', [Admin\LiveSessionController::class, 'update'])->name('live.update');
+    Route::post('live/{liveSession}/hapus', [Admin\LiveSessionController::class, 'destroy'])->name('live.destroy');
 
     Route::resource('kategori', Admin\CategoryController::class)->parameters(['kategori' => 'category'])
-        ->names('categories')->only(['index', 'store', 'update', 'destroy']);
+        ->names('categories')->only(['index', 'store']);
+    Route::post('kategori/{category}', [Admin\CategoryController::class, 'update'])->name('categories.update');
+    Route::post('kategori/{category}/hapus', [Admin\CategoryController::class, 'destroy'])->name('categories.destroy');
+
     Route::resource('paket', Admin\PlanController::class)->parameters(['paket' => 'plan'])
-        ->names('plans')->only(['index', 'store', 'update', 'destroy']);
+        ->names('plans')->only(['index', 'store']);
+    Route::post('paket/{plan}', [Admin\PlanController::class, 'update'])->name('plans.update');
+    Route::post('paket/{plan}/hapus', [Admin\PlanController::class, 'destroy'])->name('plans.destroy');
 
     Route::get('pesanan', [Admin\OrderController::class, 'index'])->name('orders.index');
     Route::post('pesanan/{order}/lunas', [Admin\OrderController::class, 'markPaid'])->name('orders.paid');
 
     Route::get('siswa', [Admin\UserController::class, 'index'])->name('users.index');
-    Route::patch('siswa/{user}', [Admin\UserController::class, 'update'])->name('users.update');
+    Route::post('siswa/{user}', [Admin\UserController::class, 'update'])->name('users.update');
 
     Route::get('pengaturan', [Admin\SettingController::class, 'index'])->name('settings.index');
     Route::post('pengaturan/foto/{slot}', [Admin\SettingController::class, 'updatePhoto'])->name('settings.photo');
-    Route::delete('pengaturan/foto/{slot}', [Admin\SettingController::class, 'resetPhoto'])->name('settings.photo.reset');
-    Route::put('pengaturan/testimoni', [Admin\SettingController::class, 'updateTestimonials'])->name('settings.testimonials');
+    Route::post('pengaturan/foto/{slot}/hapus', [Admin\SettingController::class, 'resetPhoto'])->name('settings.photo.reset');
+    Route::post('pengaturan/testimoni', [Admin\SettingController::class, 'updateTestimonials'])->name('settings.testimonials');
 });
 
 // Masuk tanpa SSO, hanya di komputer pengembang: `php artisan dev:login email`.

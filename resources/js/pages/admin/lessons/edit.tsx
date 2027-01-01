@@ -49,7 +49,7 @@ export default function AdminLessonEdit({ lesson, course }: Props) {
 
     const submit = (event: FormEvent) => {
         event.preventDefault();
-        form.put(update(lesson.id).url, {
+        form.post(update(lesson.id).url, {
             preserveScroll: true,
             // Ambil id soal yang baru dibuat, supaya simpan berikutnya memperbarui soal yang sama.
             onSuccess: (page) => {

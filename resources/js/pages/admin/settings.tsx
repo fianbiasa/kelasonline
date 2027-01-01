@@ -165,7 +165,7 @@ function TestimonialForm({ testimonials }: { testimonials: Testimonial[] }) {
 
     const submit = (event: FormEvent) => {
         event.preventDefault();
-        form.put(saveTestimonials().url, { preserveScroll: true });
+        form.post(saveTestimonials().url, { preserveScroll: true });
     };
 
     return (

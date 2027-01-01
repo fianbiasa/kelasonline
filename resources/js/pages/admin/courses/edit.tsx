@@ -175,7 +175,7 @@ function MoveButtons({
     last: boolean;
 }) {
     const move = (direction: 'up' | 'down') =>
-        router.patch(url, { direction }, { preserveScroll: true });
+        router.post(url, { direction }, { preserveScroll: true });
 
     return (
         <>
@@ -221,7 +221,7 @@ function SectionEditor({
 
     const saveName = (event: FormEvent) => {
         event.preventDefault();
-        rename.patch(updateSection(section.id).url, {
+        rename.post(updateSection(section.id).url, {
             preserveScroll: true,
             onSuccess: () => setRenaming(false),
         });
@@ -361,7 +361,6 @@ function SectionEditor({
 
 function Details({ course, categories }: Props) {
     const form = useForm({
-        _method: 'put',
         title: course.title,
         slug: course.slug,
         summary: course.summary ?? '',
@@ -377,7 +376,6 @@ function Details({ course, categories }: Props) {
 
     const submit = (event: FormEvent) => {
         event.preventDefault();
-        // File hanya bisa dikirim lewat POST, jadi PUT dititipkan di _method.
         form.post(update(course.slug).url, {
             forceFormData: true,
             preserveScroll: true,
@@ -589,7 +587,6 @@ function LivePanel({ course }: { course: Course }) {
             actions={
                 <LiveDialog
                     url={storeLive(course.slug).url}
-                    method="post"
                     trigger={
                         <Button variant="outline" size="sm">
                             <Plus /> Tambah jadwal
@@ -622,7 +619,6 @@ function LivePanel({ course }: { course: Course }) {
                             <span className="flex gap-1">
                                 <LiveDialog
                                     url={updateLive(session.id).url}
-                                    method="put"
                                     session={session}
                                     trigger={
                                         <Button variant="outline" size="sm">
@@ -657,12 +653,10 @@ function LivePanel({ course }: { course: Course }) {
 
 function LiveDialog({
     url,
-    method,
     session,
     trigger,
 }: {
     url: string;
-    method: 'post' | 'put';
     session?: Live;
     trigger: React.ReactNode;
 }) {
@@ -678,7 +672,7 @@ function LiveDialog({
 
     const submit = (event: FormEvent) => {
         event.preventDefault();
-        form.submit(method, url, {
+        form.post(url, {
             preserveScroll: true,
             onSuccess: () => {
                 setOpen(false);
